@@ -1,5 +1,6 @@
 import { Code2, Smartphone, Globe, Database, Cloud, Brush, Shield, BarChart, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTheme } from '../store/ThemeContext';
 
 const services = [
   {
@@ -86,14 +87,16 @@ const process = [
 ];
 
 const Services = () => {
+  const { isDark } = useTheme();
+
   return (
     <main className="pt-24">
       {/* Hero */}
       <section className="py-16 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-80 h-80 orb float-animation"
-          style={{ background: 'radial-gradient(circle, #A8D8EA, transparent)', opacity: 0.4 }} />
+          style={{ background: isDark ? 'radial-gradient(circle, rgba(126,200,227,0.2), transparent)' : 'radial-gradient(circle, #A8D8EA, transparent)', opacity: isDark ? 0.2 : 0.4 }} />
         <div className="absolute bottom-0 right-0 w-64 h-64 orb float-animation-2"
-          style={{ background: 'radial-gradient(circle, #FFB6C1, transparent)', opacity: 0.4 }} />
+          style={{ background: isDark ? 'radial-gradient(circle, rgba(244,143,177,0.2), transparent)' : 'radial-gradient(circle, #FFB6C1, transparent)', opacity: isDark ? 0.2 : 0.4 }} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-6 text-white"
             style={{ background: 'linear-gradient(135deg, #5BA4CF, #E8789A)' }}>
@@ -157,7 +160,7 @@ const Services = () => {
       </section>
 
       {/* Process Section */}
-      <section className="py-24 relative" style={{ background: 'linear-gradient(180deg, #F0F8FF 0%, #FFF0F5 100%)' }}>
+      <section className="py-24 relative" style={{ background: isDark ? 'linear-gradient(180deg, #0D1B2A 0%, #1a1028 100%)' : 'linear-gradient(180deg, #F0F8FF 0%, #FFF0F5 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">

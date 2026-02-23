@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../store/ThemeContext';
+import Logo from './Logo';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,9 +26,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? 'glass shadow-lg py-3' : 'py-5'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'glass shadow-lg py-3' : 'py-5'
+        }`}
       style={!scrolled ? {
         background: isDark ? 'rgba(13,27,42,0.2)' : 'rgba(255,255,255,0.1)',
         backdropFilter: 'blur(10px)',
@@ -36,26 +36,8 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="relative">
-              <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-white text-lg relative overflow-hidden"
-                style={{ background: 'linear-gradient(135deg, #5BA4CF, #E8789A)' }}
-              >
-                <span className="relative z-10">MM</span>
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: 'linear-gradient(135deg, #E8789A, #5BA4CF)' }} />
-              </div>
-              <div className="absolute -inset-1 rounded-xl opacity-0 group-hover:opacity-50 blur transition-opacity duration-300"
-                style={{ background: 'linear-gradient(135deg, #A8D8EA, #FFB6C1)' }} />
-            </div>
-            <div>
-              <div className="font-bold leading-tight text-sm sm:text-base"
-                style={{ color: isDark ? '#E8F4FD' : '#1a2332' }}>
-                Morabi Merge
-              </div>
-              <div className="text-xs leading-tight" style={{ color: isDark ? '#78909C' : '#9CA3AF' }}>Solutions</div>
-            </div>
+          <Link to="/" className="flex items-center hover:opacity-90 transition-opacity">
+            <Logo size={40} />
           </Link>
 
           {/* Desktop Links */}
@@ -64,11 +46,10 @@ const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`nav-link text-sm font-medium transition-colors duration-300 ${
-                  location.pathname === link.path ? 'gradient-text font-semibold' : ''
-                }`}
+                className={`nav-link text-sm font-medium transition-colors duration-300 ${location.pathname === link.path ? 'gradient-text font-semibold' : ''
+                  }`}
                 style={location.pathname !== link.path
-                  ? { color: isDark ? '#B0BEC5' : '#4b5563' }
+                  ? { color: isDark ? '#F1F5F9' : '#4b5563' }
                   : {}}
               >
                 {link.label}
@@ -165,11 +146,10 @@ const Navbar = () => {
                 key={link.path}
                 to={link.path}
                 onClick={() => setIsOpen(false)}
-                className={`block py-3 px-4 rounded-xl mb-1 text-sm font-medium transition-all duration-200 ${
-                  location.pathname === link.path ? 'gradient-text' : ''
-                }`}
+                className={`block py-3 px-4 rounded-xl mb-1 text-sm font-medium transition-all duration-200 ${location.pathname === link.path ? 'gradient-text' : ''
+                  }`}
                 style={location.pathname !== link.path
-                  ? { color: isDark ? '#B0BEC5' : '#4b5563' }
+                  ? { color: isDark ? '#F1F5F9' : '#4b5563' }
                   : {}}
               >
                 {link.label}

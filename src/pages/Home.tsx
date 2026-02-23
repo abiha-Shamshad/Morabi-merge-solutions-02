@@ -102,12 +102,12 @@ const SkyBackground = ({ isDark }: { isDark: boolean }) => {
       const day = (Math.sin(t - Math.PI / 2) + 1) / 2;
 
       // Sky gradient colors
-      const nightTop   = [2,  8,  30];
+      const nightTop = [2, 8, 30];
       const sunriseTop = [15, 30, 80];
-      const dayTop     = [135,206,250];
-      const nightBot   = [5,  5,  20];
-      const sunriseBot = [255,120, 50];
-      const dayBot     = [200,235,255];
+      const dayTop = [135, 206, 250];
+      const nightBot = [5, 5, 20];
+      const sunriseBot = [255, 120, 50];
+      const dayBot = [200, 235, 255];
 
       const lerp = (a: number[], b: number[], f: number) =>
         a.map((v, i) => Math.round(v + (b[i] - v) * f));
@@ -251,7 +251,7 @@ const SkyBackground = ({ isDark }: { isDark: boolean }) => {
       cancelAnimationFrame(animRef.current);
       window.removeEventListener('resize', resize);
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDark]);
 
   return (
@@ -387,9 +387,9 @@ const Home = () => {
 
         {/* Main orbs */}
         <div className="absolute top-20 left-10 w-80 h-80 rounded-full blur-3xl pointer-events-none float-animation"
-          style={{ background: isDark ? 'radial-gradient(circle, rgba(126,200,227,0.2), transparent)' : 'radial-gradient(circle, rgba(168,216,234,0.4), transparent)', zIndex: 1 }} />
+          style={{ background: isDark ? 'radial-gradient(circle, rgba(126,200,227,0.15), transparent)' : 'radial-gradient(circle, rgba(168,216,234,0.4), transparent)', zIndex: 1, opacity: isDark ? 0.3 : 0.4 }} />
         <div className="absolute bottom-20 right-10 w-72 h-72 rounded-full blur-3xl pointer-events-none float-animation-2"
-          style={{ background: isDark ? 'radial-gradient(circle, rgba(244,143,177,0.2), transparent)' : 'radial-gradient(circle, rgba(255,182,193,0.4), transparent)', zIndex: 1 }} />
+          style={{ background: isDark ? 'radial-gradient(circle, rgba(244,143,177,0.15), transparent)' : 'radial-gradient(circle, rgba(255,182,193,0.4), transparent)', zIndex: 1, opacity: isDark ? 0.3 : 0.4 }} />
 
         {/* Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
@@ -398,7 +398,7 @@ const Home = () => {
           <div className="anim-bounce-in inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8 glass"
             style={{ color: isDark ? '#90CAF9' : '#5BA4CF' }}>
             <Zap size={14} className="text-yellow-400" />
-            <span>Innovative Software Solutions Since 2021</span>
+            <span className={isDark ? "text-blue-200" : ""}>Innovative Software Solutions Since 2021</span>
           </div>
 
           {/* Headline */}
@@ -423,7 +423,7 @@ const Home = () => {
           </div>
 
           <p className="anim-slide-up-d3 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
-            style={{ color: isDark ? '#B0BEC5' : '#4a5568' }}>
+            style={{ color: isDark ? '#E2E8F0' : '#4a5568' }}>
             Morabi Merge Solutions crafts cutting-edge software, mobile apps, and web platforms
             that drive business growth and delight users.
           </p>
@@ -463,7 +463,7 @@ const Home = () => {
               >
                 <div className="text-2xl mb-1">{stat.icon}</div>
                 <div className="text-2xl sm:text-3xl font-black gradient-text">{stat.value}</div>
-                <div className="text-xs mt-1" style={{ color: isDark ? '#78909C' : '#718096' }}>{stat.label}</div>
+                <div className="text-xs mt-1" style={{ color: isDark ? '#CBD5E1' : '#718096' }}>{stat.label}</div>
               </div>
             ))}
           </div>
@@ -511,8 +511,8 @@ const Home = () => {
                   style={{ background: `${service.color}40`, color: service.highlight }}>
                   {service.icon}
                 </div>
-                <h3 className="text-xl font-bold mb-3" style={{ color: isDark ? '#E8F4FD' : '#1f2937' }}>{service.title}</h3>
-                <p className="text-sm leading-relaxed mb-5" style={{ color: isDark ? '#90A4AE' : '#6b7280' }}>{service.desc}</p>
+                <h3 className="text-xl font-bold mb-3" style={{ color: isDark ? '#F8FAFC' : '#1f2937' }}>{service.title}</h3>
+                <p className="text-sm leading-relaxed mb-5" style={{ color: isDark ? '#CBD5E1' : '#6b7280' }}>{service.desc}</p>
                 <Link to="/services" className="inline-flex items-center gap-1 text-sm font-semibold transition-all duration-300 group-hover:gap-3"
                   style={{ color: service.highlight }}>
                   Learn More <ArrowRight size={14} />
@@ -541,7 +541,7 @@ const Home = () => {
           <div className="flex flex-wrap gap-4 justify-center">
             {techStack.map((tech, i) => (
               <div key={i} className="card-3d-gentle glass px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 cursor-default"
-                style={{ color: i % 2 === 0 ? (isDark ? '#90CAF9' : '#5BA4CF') : (isDark ? '#F48FB1' : '#E8789A') }}>
+                style={{ color: i % 2 === 0 ? (isDark ? '#BBDEFB' : '#5BA4CF') : (isDark ? '#F48FB1' : '#E8789A') }}>
                 {tech}
               </div>
             ))}
